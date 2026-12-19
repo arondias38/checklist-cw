@@ -5,17 +5,221 @@
   <meta charset="UTF-8">
   <title>체크리스트 선생님 모드</title>
 
-  <link rel="icon" href="https://i.imgur.com/tFbBVcO.png">
+  <!-- =============================================================
+       ⚙️ [환경 설정 CONFIG] - 캠퍼스 추가·삭제 및 타 학원 확장 시 이 영역만 수정
+       ============================================================= -->
+  <script>
+    const CONFIG = {
+      "AUTH_SERVER_URL": "https://script.google.com/macros/s/AKfycby6ahkOpuTudl1IDBNFefdcSy5H_Os3rvDpVsvPoJZfiB9XIx_qtHNlV8V8Vr1NPx4/exec",
+      "CAMPUSES": [
+        {
+          "id": "yeongtong",
+          "name": "SG영통청운학원",
+          "url": "https://script.google.com/macros/s/AKfycbxuvxrHEHKtL33Wweh8AoNxFwrl_mmVogZN0l9gjB6GwV1nUGI5HnNLJOQ_Tt7rY7yi/exec"
+        },
+        {
+          "id": "dongtan",
+          "name": "SG동탄청운학원",
+          "url": "https://script.google.com/macros/s/AKfycbzRcme0LEJ5O3PEqjekUkGSA-zBl_a1Kgb1aLR85A9DBIOA8G-u8uGWAMbx1ThLLw4ITQ/exec"
+        },
+        {
+          "id": "yeongchun",
+          "name": "SG동탄청운학원-영천점",
+          "url": "https://script.google.com/macros/s/AKfycbxw9tIiVEb95yEtsCc7Zo1HkoYRAZHCi9KyUdhkXDABU_on2zK659EkjMdrlhIh_ZvC/exec"
+        }
+      ],
+      "SESSION_TOKEN_KEY": "sg_common_auth_token",
+      "ADMIN_TOKEN_KEY_PREFIX": "sg_admin_token_",
+      "ADMIN_PAGE_PATH": "Admin.html",
+      "LOGO_URL": "https://i.imgur.com/PQRrCSI.png",
+      "FAVICON_URL": "https://i.imgur.com/tFbBVcO.png?v=2",
+      "ENABLE_DAY_CHECK": true,
+      "ENABLE_EASTER_EGG": true,
+      "SCHEDULE_RULES": [
+        {
+          "pattern": "TS1",
+          "matchType": "regex",
+          "days": [
+            2,
+            4,
+            6
+          ],
+          "time": "화목 17:50~19:50 /\n토 10:00~12:00",
+          "sortWeight": 3
+        },
+        {
+          "pattern": "TS2",
+          "matchType": "regex",
+          "days": [
+            2,
+            4,
+            6
+          ],
+          "time": "화목 20:00~22:00 /\n토 12:10~14:10",
+          "sortWeight": 3
+        },
+        {
+          "pattern": "TS0",
+          "matchType": "regex",
+          "days": [
+            2,
+            4,
+            6
+          ],
+          "time": "",
+          "sortWeight": 3
+        },
+        {
+          "pattern": "(?<!S)T0",
+          "matchType": "regex",
+          "days": [
+            2,
+            4
+          ],
+          "time": "화목 15:40~17:40",
+          "sortWeight": 2
+        },
+        {
+          "pattern": "(?<!S)T1",
+          "matchType": "regex",
+          "days": [
+            2,
+            4
+          ],
+          "time": "화목 17:50~19:50",
+          "sortWeight": 2
+        },
+        {
+          "pattern": "(?<!S)T2",
+          "matchType": "regex",
+          "days": [
+            2,
+            4
+          ],
+          "time": "화목 20:00~22:00",
+          "sortWeight": 2
+        },
+        {
+          "pattern": "M0",
+          "matchType": "regex",
+          "days": [
+            1,
+            3,
+            5
+          ],
+          "time": "월수금 15:40~17:40",
+          "sortWeight": 1
+        },
+        {
+          "pattern": "M1",
+          "matchType": "regex",
+          "days": [
+            1,
+            3,
+            5
+          ],
+          "time": "월수금 17:50~19:50",
+          "sortWeight": 1
+        },
+        {
+          "pattern": "M2",
+          "matchType": "regex",
+          "days": [
+            1,
+            3,
+            5
+          ],
+          "time": "월수금 20:00~22:00",
+          "sortWeight": 1
+        },
+        {
+          "pattern": "(?<!T)S1",
+          "matchType": "regex",
+          "days": [
+            6
+          ],
+          "time": "토 10:00~12:00",
+          "sortWeight": 4
+        },
+        {
+          "pattern": "(?<!T)S2",
+          "matchType": "regex",
+          "days": [
+            6
+          ],
+          "time": "토 12:10~14:10",
+          "sortWeight": 4
+        },
+        {
+          "pattern": "(?<!T)S0",
+          "matchType": "regex",
+          "days": [
+            6
+          ],
+          "time": "",
+          "sortWeight": 4
+        }
+      ]
+    };
+  </script>
+
+  <!-- 탭 아이콘 (파비콘 - CONFIG.FAVICON_URL 자동 반영) -->
+  <link id="faviconLink" rel="icon" referrerpolicy="no-referrer" href="https://i.imgur.com/tFbBVcO.png?v=2">
+  <link rel="apple-touch-icon" referrerpolicy="no-referrer" href="https://i.imgur.com/tFbBVcO.png?v=2">
+  <script>
+    if (CONFIG.FAVICON_URL) {
+      document.getElementById("faviconLink").href = CONFIG.FAVICON_URL;
+    }
+  </script>
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <style>
     @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
-    body { font-family: 'Pretendard', 'Malgun Gothic', sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; color: #333; position: relative; }
+    body { font-family: 'Pretendard', 'Malgun Gothic', sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; color: #333; position: relative; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     
-    .spinner-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.7); z-index: 10005; justify-content: center; align-items: center; flex-direction: column; }
+    .spinner-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.7); z-index: 10020; justify-content: center; align-items: center; flex-direction: column; }
     .spinner { width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #1366ce; border-radius: 50%; animation: spin 1s linear infinite; }
     .spinner-text { margin-top: 15px; font-weight: bold; color: #1366ce; font-size: 15px; text-align: center; line-height: 1.5; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* 🔐 1차 공통 비밀번호 인증 오버레이 (초기 진입 및 세션 만료 재인증 겸용) */
+    .auth-lock-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(244, 246, 249, 0.96);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      z-index: 10010; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;
+    }
+    .auth-lock-overlay.reauth-mode {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .auth-box {
+      background: #ffffff; width: 370px; max-width: 92vw; border-radius: 16px;
+      padding: 32px 26px 26px 26px; text-align: center;
+      box-shadow: 0 12px 32px rgba(19, 102, 206, 0.16); box-sizing: border-box;
+    }
+    .auth-logo { height: 26px; margin-bottom: 14px; }
+    .auth-title { font-size: 19px; font-weight: 900; color: #1366ce; margin: 0 0 8px 0; }
+    .auth-desc { font-size: 13px; color: #555; line-height: 1.55; margin: 0 0 18px 0; word-break: keep-all; }
+    .auth-input {
+      width: 100%; padding: 11px 14px; border: 1.5px solid #ced4da; border-radius: 8px;
+      font-size: 16px; font-weight: 700; text-align: center; letter-spacing: 3px;
+      outline: none; font-family: 'Pretendard', sans-serif; box-sizing: border-box; margin-bottom: 10px;
+    }
+    .auth-input::placeholder {
+      letter-spacing: normal;
+      font-weight: 500;
+      color: rgba(51, 51, 51, 0.3);
+      opacity: 1;
+    }
+    .auth-input:focus { border-color: #1366ce; box-shadow: 0 0 0 3px rgba(19, 102, 206, 0.18); }
+    .auth-error-msg { min-height: 18px; font-size: 12.5px; color: #dc3545; font-weight: 600; margin-bottom: 14px; line-height: 1.45; white-space: pre-line; word-break: keep-all; }
+    .auth-submit-btn {
+      width: 100%; padding: 11px; border: none; border-radius: 50px;
+      background-color: #1366ce; color: #ffffff; font-size: 14.5px; font-weight: 800;
+      cursor: pointer; font-family: 'Pretendard', sans-serif; transition: 0.2s;
+    }
+    .auth-submit-btn:hover { background-color: #0f52a8; }
 
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; justify-content: center; align-items: center; }
     .modal-box { background: white; width: 340px; border-radius: 12px; padding: 25px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
@@ -299,6 +503,10 @@
       100% { bottom: -100px; }            
     }
 
+    .header-bar-wrap { position: relative; margin-bottom: 15px; }
+    .header-bar-wrap > .header-bar { margin-bottom: 0; }
+    .bar-scroll-hint { display: none; }
+
     @media screen and (max-width: 1024px) {
       .main-container { flex-direction: column; height: auto; min-height: auto; }
       /* 🟢 flex 속성을 해제하고 명시적으로 width를 100%로 주어 너비 쪼그라듦 방지 */
@@ -307,6 +515,100 @@
       .table-fixed-wrapper { max-height: none; }
       /* 🟢 모바일 화면 크기에 맞게 점선 빈 박스의 높이를 아담하게 조율 */
       .empty-state { min-height: 150px !important; }
+    }
+
+    /* 📱 모바일·태블릿 전용 (PC 버전 영향 없음) */
+    @media (hover: none) and (pointer: coarse) {
+      .header-bar-wrap > .header-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px;
+      }
+      .header-bar-wrap > .header-bar::-webkit-scrollbar { display: none; }
+      .header-bar-wrap > .header-bar > * {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .header-bar-wrap > .header-bar::after {
+        content: "";
+        flex: 0 0 12px;
+        height: 1px;
+      }
+      .header-bar-wrap > .header-bar label { white-space: nowrap; }
+
+      /* 페이드 영역은 터치를 통과시키고 실제 알약 버튼(.bar-scroll-pill)만 클릭 가능하게 분리 */
+      .bar-scroll-hint {
+        position: absolute;
+        top: 1px; bottom: 1px;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .bar-scroll-hint-right {
+        right: 0;
+        width: 52px;
+        justify-content: flex-end;
+        padding-right: 8px;
+        border-radius: 0 8px 8px 0;
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.92) 42%, #ffffff 100%);
+      }
+      .bar-scroll-hint-left {
+        left: 5px;
+        width: 52px;
+        justify-content: flex-start;
+        padding-left: 8px;
+        background: linear-gradient(270deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.92) 42%, #ffffff 100%);
+      }
+      .bar-scroll-hint.visible {
+        opacity: 1;
+      }
+      .bar-scroll-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0 0 2px 0;
+        border: none;
+        border-radius: 50%;
+        background-color: #1366ce;
+        color: #ffffff;
+        font-family: 'Pretendard', sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1;
+        cursor: pointer;
+        pointer-events: none;
+        box-shadow: 0 2px 8px rgba(19, 102, 206, 0.35);
+        animation: scrollHintNudgeRight 1.6s ease-in-out infinite;
+      }
+      .bar-scroll-hint.visible .bar-scroll-pill {
+        pointer-events: auto;
+      }
+      .bar-scroll-hint-left .bar-scroll-pill {
+        animation: scrollHintNudgeLeft 1.6s ease-in-out infinite;
+      }
+      @keyframes scrollHintNudgeRight {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(3px); }
+      }
+      @keyframes scrollHintNudgeLeft {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(-3px); }
+      }
+
+      /* 상단 반 정보 배너 수업시간 숫자 끊김 방지 */
+      .db-value { word-break: keep-all; }
+
+      /* 하단 학부모 발송용 복사 영역 폰트 조화 (상단 테이블 13.5px와 균형 맞춤) */
+      .right-panel .copy-panel-title { font-size: 15px; }
+      .right-panel .card { font-size: 13.5px; line-height: 1.45; }
+      .right-panel .card-header { font-size: 14.5px; }
     }
   </style>
 </head>
@@ -321,6 +623,18 @@
   </button>
 
   <div class="spinner-overlay" id="globalSpinner"><div class="spinner"></div><div class="spinner-text" id="spinnerText">데이터를 불러오는 중입니다.</div></div>
+
+  <!-- 🔐 1차 공통 비밀번호 인증 오버레이 -->
+  <div id="commonAuthModal" class="auth-lock-overlay">
+    <div class="auth-box">
+      <img id="authLogoImg" class="auth-logo" src="" alt="로고">
+      <h2 id="commonAuthTitle" class="auth-title">체크리스트 접속 로그인</h2>
+      <p id="commonAuthDesc" class="auth-desc">사용자 암호를 입력해 주세요.</p>
+      <input type="password" id="commonAuthInput" class="auth-input" placeholder="사용자 암호 입력" autocomplete="off">
+      <div id="commonAuthError" class="auth-error-msg"></div>
+      <button type="button" class="auth-submit-btn" onclick="submitCommonAuth()">접속하기</button>
+    </div>
+  </div>
   
   <div class="modal-overlay" id="customModalOverlay">
     <div class="modal-box">
@@ -371,39 +685,44 @@
 
   <div class="academy-header-bar">
     <span id="mainTitleDisplay">체크리스트</span>
-    <a id="adminLink" href="#" oncontextmenu="return false;" style="color:#a0bfdc; text-decoration:none; font-size:12px; font-weight:normal; user-select:none; -webkit-user-select:none; cursor:pointer;" onclick="if(checkLockdown(event)) return false; promptAdminCode(event);">⚙️ 관리자</a>
+    <a id="adminLink" href="#" oncontextmenu="return false;" style="display:inline-flex; align-items:center; gap:4px; color:#a0bfdc; text-decoration:none; font-size:12px; font-weight:normal; user-select:none; -webkit-user-select:none; cursor:pointer;" onclick="if(checkLockdown(event)) return false; promptAdminCode(event);"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61L19.14 12.94zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>관리자</a>
   </div>
 
-  <div style="position: absolute; right: 25px; margin-top: 6px; font-size: 11px; color: #adb5bd; font-family: 'Pretendard', sans-serif; letter-spacing: 0.5px; z-index: 10;">v.26.07.21-01</div>
+  <div style="position: absolute; right: 25px; margin-top: 6px; font-size: 11px; color: #adb5bd; font-family: 'Pretendard', sans-serif; letter-spacing: 0.5px; z-index: 10;">v.26.12.18-01</div>
 
   <div class="app-body">
-    <div class="header-bar">
-      <div class="select-group">
-        <label>캠퍼스</label>
-        <select id="campusSelect" onmousedown="this.dataset.prev = this.value;" onchange="handleCampusChange(this)" required>
-          <option value="" disabled selected hidden>캠퍼스 선택</option>
-          <option value="yeongtong">SG영통청운학원</option>
-          <option value="dongtan">SG동탄청운학원</option>
-          <option value="yeongchun">SG동탄청운학원-영천점</option>
-        </select>
-      </div>
-
-      <div class="select-group">
-        <label>담임명</label>
-        <select id="teacherSelect" onmousedown="if(checkLockdown(event)) return false; this.dataset.prev = this.value;" onchange="handleTeacherChange(this)" required disabled><option value="" disabled selected hidden>담임을 선택하세요</option></select>
-      </div>
-      <div class="select-group">
-        <label>반명</label>
-        <select id="classSelect" onmousedown="if(checkLockdown(event)) return false; this.dataset.prev = this.value;" onchange="handleClassChange(this)" required disabled><option value="" disabled selected hidden>반명을 선택하세요</option></select>
-      </div>
-      <div class="select-group">
-        <label>날짜</label>
-        <div class="custom-date-wrapper" onclick="if(checkLockdown(event)) return false;">
-          <div class="date-display" id="dateDisplayUI">날짜를 선택하세요</div>
-          <input type="date" id="dateInput" class="hidden-date-input" onclick="this.dataset.prev = this.value;" onchange="handleDateChange(this)" disabled required>
+    <div class="header-bar-wrap" id="headerBarWrap">
+      <div class="header-bar" id="headerBar">
+        <div class="select-group">
+          <label>캠퍼스</label>
+          <select id="campusSelect" onmousedown="this.dataset.prev = this.value;" onchange="handleCampusChange(this)" required>
+            <option value="" disabled selected hidden>캠퍼스 선택</option>
+          </select>
         </div>
+
+        <div class="select-group">
+          <label>담임명</label>
+          <select id="teacherSelect" onmousedown="if(checkLockdown(event)) return false; this.dataset.prev = this.value;" onchange="handleTeacherChange(this)" required disabled><option value="" disabled selected hidden>담임을 선택하세요</option></select>
+        </div>
+        <div class="select-group">
+          <label>반명</label>
+          <select id="classSelect" onmousedown="if(checkLockdown(event)) return false; this.dataset.prev = this.value;" onchange="handleClassChange(this)" required disabled><option value="" disabled selected hidden>반명을 선택하세요</option></select>
+        </div>
+        <div class="select-group">
+          <label>날짜</label>
+          <div class="custom-date-wrapper" onclick="if(checkLockdown(event)) return false;">
+            <div class="date-display" id="dateDisplayUI">날짜를 선택하세요</div>
+            <input type="date" id="dateInput" class="hidden-date-input" onclick="this.dataset.prev = this.value;" onchange="handleDateChange(this)" disabled required>
+          </div>
+        </div>
+        <button class="btn-search" onclick="if(checkLockdown(event)) return false; handleSearchClick(event);">명단 조회하기</button>
       </div>
-      <button class="btn-search" onclick="if(checkLockdown(event)) return false; handleSearchClick(event);">명단 조회하기</button>
+      <div class="bar-scroll-hint bar-scroll-hint-left">
+        <button type="button" class="bar-scroll-pill" aria-label="왼쪽 항목 보기" onclick="scrollHeaderBarBy(-260)">‹</button>
+      </div>
+      <div class="bar-scroll-hint bar-scroll-hint-right">
+        <button type="button" class="bar-scroll-pill" aria-label="오른쪽 항목 더보기" onclick="scrollHeaderBarBy(260)">›</button>
+      </div>
     </div>
 
     <div class="main-container">
@@ -490,11 +809,163 @@
     window.loadedState = null;
     window.autoLoadParams = null; 
 
-    const CAMPUS_URLS = {
-      "yeongtong": "https://script.google.com/macros/s/AKfycbxuvxrHEHKtL33Wweh8AoNxFwrl_mmVogZN0l9gjB6GwV1nUGI5HnNLJOQ_Tt7rY7yi/exec",
-      "dongtan": "https://script.google.com/macros/s/AKfycbzRcme0LEJ5O3PEqjekUkGSA-zBl_a1Kgb1aLR85A9DBIOA8G-u8uGWAMbx1ThLLw4ITQ/exec",
-      "yeongchun": "https://script.google.com/macros/s/AKfycbxw9tIiVEb95yEtsCc7Zo1HkoYRAZHCi9KyUdhkXDABU_on2zK659EkjMdrlhIh_ZvC/exec"
-    };
+    const CAMPUS_URLS = (CONFIG.CAMPUSES || []).reduce((acc, c) => {
+      if (c && c.id && c.url) acc[c.id] = c.url;
+      return acc;
+    }, {});
+
+    function populateCampusOptions() {
+      const sel = document.getElementById("campusSelect");
+      if (!sel) return;
+      sel.innerHTML = '<option value="" disabled selected hidden>캠퍼스 선택</option>';
+      (CONFIG.CAMPUSES || []).forEach(c => {
+        if (!c || !c.id) return;
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.name || c.id;
+        sel.appendChild(opt);
+      });
+    }
+
+    // =========================================================================
+    // 🔐 [보안 / 1차 인증 세션 모듈 시작] (기존 업무 로직과 완전 분리)
+    // =========================================================================
+    let isAppBootstrapped = false;
+
+    function getAuthToken() {
+      return sessionStorage.getItem(CONFIG.SESSION_TOKEN_KEY) || "";
+    }
+
+    function setAuthToken(token) {
+      if (token) sessionStorage.setItem(CONFIG.SESSION_TOKEN_KEY, token);
+    }
+
+    function clearAuthToken() {
+      sessionStorage.removeItem(CONFIG.SESSION_TOKEN_KEY);
+    }
+
+    function extractHashAuthToken() {
+      try {
+        const hash = window.location.hash || "";
+        if (!hash) return "";
+        const params = new URLSearchParams(hash.replace(/^#/, ""));
+        const token = params.get("auth");
+        if (token) {
+          setAuthToken(token);
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          return token;
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    function formatAuthErrorMsg(msg) {
+      return String(msg || "").replace(/([가-힣][.?!])[ \t]+(?=[가-힣(\[])/g, "$1\n");
+    }
+
+    function formatModalHtmlMsg(msg) {
+      return String(msg || "").split(/(<[^>]+>)/g).map(part => {
+        if (part.startsWith("<")) return part;
+        return part.replace(/([가-힣][.?!])[ \t]+(?=[가-힣(\[])/g, "$1<br>");
+      }).join("");
+    }
+
+    function showCommonAuthModal(errorMsg = "", isReauth = false) {
+      const overlay = document.getElementById("commonAuthModal");
+      const titleEl = document.getElementById("commonAuthTitle");
+      const descEl = document.getElementById("commonAuthDesc");
+      const errEl = document.getElementById("commonAuthError");
+      const inputEl = document.getElementById("commonAuthInput");
+
+      if (isReauth) {
+        overlay.classList.add("reauth-mode");
+        titleEl.textContent = "비밀번호 재인증 필요";
+        descEl.innerHTML = "접속 비밀번호가 변경되었거나 세션이 만료되었습니다.<br><b>새 비밀번호를 입력하면 작성 중인 화면을 유지한 채</b><br>계속 진행할 수 있습니다.";
+      } else {
+        overlay.classList.remove("reauth-mode");
+        titleEl.textContent = "체크리스트 접속 로그인";
+        descEl.innerHTML = "사용자 암호를 입력해 주세요.";
+      }
+
+      errEl.textContent = formatAuthErrorMsg(errorMsg);
+      inputEl.value = "";
+      overlay.style.display = "flex";
+      setTimeout(() => inputEl.focus(), 100);
+    }
+
+    function hideCommonAuthModal() {
+      const overlay = document.getElementById("commonAuthModal");
+      overlay.style.display = "none";
+      overlay.classList.remove("reauth-mode");
+    }
+
+    function handleAuthExpired(errorMsg) {
+      showLoading(false);
+      clearAuthToken();
+      // 이미 화면을 사용 중이었다면 작성 중인 내용을 보존한 채 재인증 오버레이만 덮어씌움
+      showCommonAuthModal(errorMsg || "", isAppBootstrapped);
+    }
+
+    async function verifyExistingSessionToken(token) {
+      try {
+        const response = await fetch(CONFIG.AUTH_SERVER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "verifySessionToken", authToken: token })
+        });
+        if (!response.ok) return { ok: false, message: "인증 서버 응답이 원활하지 않습니다." };
+        const text = await response.text();
+        const res = JSON.parse(text);
+        if (res && res.success) return { ok: true };
+        return { ok: false, message: (res && res.error) ? res.error : "세션이 만료되었습니다.\n다시 로그인해 주세요." };
+      } catch (e) {
+        return { ok: false, message: "인증 서버 연결에 실패했습니다.\n다시 로그인해 주세요." };
+      }
+    }
+
+    async function submitCommonAuth() {
+      const inputEl = document.getElementById("commonAuthInput");
+      const errEl = document.getElementById("commonAuthError");
+      const pw = (inputEl ? inputEl.value : "").trim();
+
+      if (!pw) {
+        errEl.textContent = "접속 암호를 입력해 주세요.";
+        inputEl.focus();
+        return;
+      }
+
+      errEl.textContent = "";
+      showLoading(true, "접속 암호 확인 중...");
+      try {
+        const response = await fetch(CONFIG.AUTH_SERVER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "verifyCommonPassword", password: pw })
+        });
+        const text = await response.text();
+        let res;
+        try { res = JSON.parse(text); } catch (e) { throw new Error("서버 응답 형식이 올바르지 않습니다."); }
+
+        showLoading(false);
+        if (res.success && res.data && res.data.token) {
+          setAuthToken(res.data.token);
+          hideCommonAuthModal();
+          if (!isAppBootstrapped) {
+            bootstrapChecklistApp();
+          }
+        } else {
+          errEl.textContent = formatAuthErrorMsg(res.error || "접속 암호가 일치하지 않습니다.");
+          inputEl.value = "";
+          inputEl.focus();
+        }
+      } catch (err) {
+        showLoading(false);
+        errEl.textContent = formatAuthErrorMsg("통신 오류가 발생했습니다.\n잠시 후 다시 시도해 주세요.");
+      }
+    }
+    // =========================================================================
+    // 🔐 [보안 / 1차 인증 세션 모듈 끝]
+    // =========================================================================
 
     function createGoogleScriptMock() {
         return {
@@ -506,6 +977,7 @@
             commitAttendanceToDatabase: function(payload) { this._fetch('commitAttendanceToDatabase', {payload}); },
             getStudentHistory: function(teacherName, className, studentName, dateStr) { this._fetch('getStudentHistory', {teacherName, className, studentName, dateStr}); },
             getTeacherMatrixHistory: function(payload) { this._fetch('getTeacherMatrixHistory', payload); },
+            verifyAdminCode: function(code) { this._fetch('verifyAdminCode', {code}); },
             
             _fetch: async function(action, payload = {}) {
                 const campus = document.getElementById("campusSelect").value;
@@ -514,12 +986,17 @@
                     else showCustomAlert("캠퍼스를 먼저 선택해 주세요.");
                     return;
                 }
+                const authToken = getAuthToken();
+                if (!authToken) {
+                    handleAuthExpired("세션이 만료되었습니다.\n다시 로그인해 주세요.");
+                    return;
+                }
                 const url = CAMPUS_URLS[campus];
                 try {
                     const response = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: action, ...payload })
+                        body: JSON.stringify({ action: action, authToken: authToken, ...payload })
                     });
                     
                     if (!response.ok) throw new Error(`서버 상태 이상 (${response.status})`);
@@ -534,6 +1011,8 @@
 
                     if (result.success) {
                         if (this.successCb) this.successCb(result.data);
+                    } else if (result.errorCode === "AUTH_EXPIRED") {
+                        handleAuthExpired(result.error);
                     } else {
                         if (this.failureCb) this.failureCb(new Error(result.error));
                         else showCustomAlert("· Error: 서버 오류가 발생했습니다.<br>(" + result.error.replace(/^Error:\s*/, '').trim() + ")");
@@ -546,7 +1025,7 @@
                     } else if (rawError.includes("Failed to fetch") || rawError.includes("NetworkError")) {
                         errorMsg = "인터넷 연결이 원활하지 않습니다.<br>Wi-Fi 등 <b>네트워크 상태를 확인</b>한 후 다시 시도해 주세요.";
                     } else {
-                        errorMsg = `일시적인 통신 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.<br><span style="font-size:11px; color:#888;">(${rawError})</span>`;
+                        errorMsg = `일시적인 통신 오류가 발생했습니다.<br>잠시 후 다시 시도해 주세요.<br><span style="font-size:11px; color:#888;">(${rawError})</span>`;
                     }
                     
                     if (this.failureCb) this.failureCb(new Error(errorMsg));
@@ -559,7 +1038,7 @@
 
     let isDirty = false;
     let classMetaSchedule = {}; let studentList = []; let currentSubject = ""; let isDeleteMode = false;
-    let globalAcademyName = ""; let globalAdminCode = ""; 
+    let globalAcademyName = ""; let globalHasAdminCode = false; 
 
     window.addEventListener('beforeunload', function (e) {
       if (isDirty) { e.preventDefault(); e.returnValue = ''; }
@@ -571,7 +1050,7 @@
     }
 
     function showCustomConfirm(msg, onYes, onCancel) {
-      resetModalStates(); document.getElementById('modalMessage').innerHTML = msg; 
+      resetModalStates(); document.getElementById('modalMessage').innerHTML = formatModalHtmlMsg(msg); 
       document.getElementById('modalBtnYes').style.display = 'inline-block'; document.getElementById('modalBtnNo').style.display = 'inline-block'; document.getElementById('modalBtnOk').style.display = 'none';
       document.getElementById('customModalOverlay').style.display = 'flex';
       document.getElementById('modalBtnYes').onclick = function() { document.getElementById('customModalOverlay').style.display = 'none'; if(onYes) onYes(); };
@@ -579,14 +1058,14 @@
     }
 
     function showCustomAlert(msg, onOk) {
-      resetModalStates(); document.getElementById('modalMessage').innerHTML = msg; 
+      resetModalStates(); document.getElementById('modalMessage').innerHTML = formatModalHtmlMsg(msg); 
       document.getElementById('modalBtnYes').style.display = 'none'; document.getElementById('modalBtnNo').style.display = 'none'; document.getElementById('modalBtnOk').style.display = 'inline-block';
       document.getElementById('customModalOverlay').style.display = 'flex';
       document.getElementById('modalBtnOk').onclick = function() { document.getElementById('customModalOverlay').style.display = 'none'; if(onOk) onOk(); };
     }
 
     function showCustomPrompt(msg, onConfirm, onCancel) {
-      resetModalStates(); document.getElementById('modalMessage').innerHTML = msg; 
+      resetModalStates(); document.getElementById('modalMessage').innerHTML = formatModalHtmlMsg(msg); 
       document.getElementById('promptModalInput').style.display = 'inline-block';
       document.getElementById('modalBtnNo').innerText = '취소'; document.getElementById('modalBtnYes').innerText = '확인';
       document.getElementById('modalBtnYes').style.display = 'inline-block'; document.getElementById('modalBtnNo').style.display = 'inline-block'; document.getElementById('modalBtnOk').style.display = 'none';
@@ -607,10 +1086,11 @@
       return false;
     }
 
-    window.onload = function() {
+    function bootstrapChecklistApp() {
+      isAppBootstrapped = true;
       const urlParams = new URLSearchParams(window.location.search);
       const campus = urlParams.get('campus');
-      if (campus) {
+      if (campus && CAMPUS_URLS[campus]) {
          const tParam = urlParams.get('teacher');
          const cParam = urlParams.get('class');
          const dParam = urlParams.get('date');
@@ -622,6 +1102,76 @@
          onCampusChange();
       } else {
          document.getElementById("mainTitleDisplay").textContent = "체크리스트";
+      }
+    }
+
+    function initMobileScrollHint(barEl, wrapEl) {
+      if (!barEl || !wrapEl) return;
+      const leftHint = wrapEl.querySelector(".bar-scroll-hint-left");
+      const rightHint = wrapEl.querySelector(".bar-scroll-hint-right");
+      const update = () => {
+        const maxScroll = barEl.scrollWidth - barEl.clientWidth;
+        const canLeft = maxScroll > 4 && barEl.scrollLeft > 4;
+        const canRight = maxScroll > 4 && (barEl.scrollLeft < maxScroll - 4);
+        if (leftHint) leftHint.classList.toggle("visible", canLeft);
+        if (rightHint) rightHint.classList.toggle("visible", canRight);
+      };
+      const scheduleUpdate = () => requestAnimationFrame(update);
+      barEl.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", scheduleUpdate);
+      window.addEventListener("orientationchange", () => setTimeout(scheduleUpdate, 150));
+      if (window.ResizeObserver) {
+        new ResizeObserver(scheduleUpdate).observe(barEl);
+      }
+      if (window.MutationObserver) {
+        new MutationObserver(scheduleUpdate).observe(barEl, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleUpdate);
+      }
+      setTimeout(scheduleUpdate, 150);
+      scheduleUpdate();
+    }
+
+    function scrollHeaderBarBy(delta) {
+      const bar = document.getElementById("headerBar");
+      if (bar) bar.scrollBy({ left: delta, behavior: "smooth" });
+    }
+
+    window.onload = async function() {
+      populateCampusOptions();
+      initMobileScrollHint(document.getElementById("headerBar"), document.getElementById("headerBarWrap"));
+      if (CONFIG.FAVICON_URL) {
+        const favEl = document.getElementById("faviconLink");
+        if (favEl) favEl.href = CONFIG.FAVICON_URL;
+      }
+      const authLogo = document.getElementById("authLogoImg");
+      if (authLogo) {
+        if (CONFIG.LOGO_URL) {
+          authLogo.src = CONFIG.LOGO_URL;
+          authLogo.style.display = "";
+        } else {
+          authLogo.style.display = "none";
+        }
+      }
+
+      extractHashAuthToken();
+      const existingToken = getAuthToken();
+
+      if (!existingToken) {
+        showCommonAuthModal("", false);
+        return;
+      }
+
+      showLoading(true, "보안 세션 확인 중...");
+      const check = await verifyExistingSessionToken(existingToken);
+      showLoading(false);
+
+      if (check.ok) {
+        bootstrapChecklistApp();
+      } else {
+        clearAuthToken();
+        showCommonAuthModal(check.message, false);
       }
     };
 
@@ -657,11 +1207,11 @@
         google.script.run.withSuccessHandler(function(data) {
             showLoading(false);
             globalAcademyName = data.academyName; 
-            globalAdminCode = data.adminCode; 
+            globalHasAdminCode = !!data.hasAdminCode;
             document.getElementById("mainTitleDisplay").textContent = globalAcademyName + " - 체크리스트";
             
             const select = document.getElementById("teacherSelect");
-            data.teachers.forEach(t => { let opt = document.createElement("option"); opt.value = t; opt.textContent = t; select.appendChild(opt); });
+            (data.teachers || []).forEach(t => { let opt = document.createElement("option"); opt.value = t; opt.textContent = t; select.appendChild(opt); });
             select.disabled = false;
 
             if (window.autoLoadParams && window.autoLoadParams.teacher) {
@@ -686,16 +1236,31 @@
       e.preventDefault();
       const campus = document.getElementById("campusSelect").value;
       if (!campus) { showCustomAlert("캠퍼스를 먼저 선택해 주세요."); return; }
-      if (!globalAdminCode) { showCustomAlert("코드가 설정되지 않았습니다.<br>관리자에게 문의해 주세요."); return; }
       
       let proceedToPrompt = function() {
         showCustomPrompt("관리자 코드를 입력해 주세요.", function(code) {
-          if (code === globalAdminCode || code === "111555999") { 
-             isDirty = false; 
-             sessionStorage.setItem('auth_campus_' + campus, 'true'); 
-             window.location.href = "Admin.html?campus=" + campus;
-          } 
-          else { showCustomAlert("관리자 코드가 일치하지 않습니다."); }
+          const trimmed = (code || "").trim();
+          if (!trimmed) {
+            showCustomAlert("관리자 코드를 입력해 주세요.");
+            return;
+          }
+          showLoading(true, "관리자 권한 확인 중...");
+          google.script.run
+            .withSuccessHandler(function(res) {
+              showLoading(false);
+              if (res && res.adminToken) {
+                isDirty = false;
+                sessionStorage.setItem(CONFIG.ADMIN_TOKEN_KEY_PREFIX + campus, res.adminToken);
+                window.location.href = `${CONFIG.ADMIN_PAGE_PATH}?campus=${encodeURIComponent(campus)}`;
+              } else {
+                showCustomAlert("관리자 코드가 일치하지 않습니다.");
+              }
+            })
+            .withFailureHandler(function(err) {
+              showLoading(false);
+              showCustomAlert(err.message.replace(/^Error:\s*/, '').trim());
+            })
+            .verifyAdminCode(trimmed);
         });
       };
 
@@ -803,7 +1368,7 @@
         let checkDirty = function() {
             let status = classMetaSchedule[attemptVal]?.status || "current";
             if(status === "past") {
-                showCustomConfirm("지난 학기의 반입니다. 계속 진행할까요?", function() {
+                showCustomConfirm("지난 학기의 반입니다.<br>계속 진행할까요?", function() {
                     finalizeClassChange(attemptVal);
                 }, function() {
                     el.value = prevVal; 
@@ -811,7 +1376,7 @@
                     else { el.style.color = ""; }
                 });
             } else if (status === "future") {
-                showCustomConfirm("예정 학기의 반입니다. 대기 학기의 반입니다. 계속 진행할까요?", function() {
+                showCustomConfirm("예정 학기의 반입니다.<br>계속 진행할까요?", function() {
                     finalizeClassChange(attemptVal);
                 }, function() {
                     el.value = prevVal; 
@@ -909,17 +1474,41 @@
       }
     }
 
+    function matchScheduleRule_(className) {
+      const name = String(className || "");
+      const rules = Array.isArray(CONFIG.SCHEDULE_RULES) ? CONFIG.SCHEDULE_RULES : [];
+      for (let i = 0; i < rules.length; i++) {
+        const r = rules[i];
+        if (!r || !r.pattern) continue;
+        try {
+          if (r.matchType === "regex") {
+            if (new RegExp(r.pattern).test(name)) return r;
+          } else {
+            if (name.indexOf(r.pattern) !== -1) return r;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
     function onSearchClick() {
       const teacher = document.getElementById("teacherSelect").value; const className = document.getElementById("classSelect").value; const dateVal = document.getElementById("dateInput").value;
       if (!teacher || !className || !dateVal) { showCustomAlert("담임명, 반명, 날짜를 모두 선택해 주세요."); return; }
       
-      const dayNum = new Date(dateVal).getDay(); 
-      const isM = /(M)([012])/.test(className); const isTS = /(TS)(1|2)/.test(className); const isT = /(?<!S)(T)([012])/.test(className); const isS = /(?<!T)(S)(1|2)/.test(className);
+      const dParts = dateVal.split('-');
+      const dayNum = (dParts.length === 3)
+        ? new Date(parseInt(dParts[0], 10), parseInt(dParts[1], 10) - 1, parseInt(dParts[2], 10)).getDay()
+        : new Date(dateVal).getDay();
       let dayValid = true;
-      if (isM && ![1, 3, 5].includes(dayNum)) dayValid = false; if (isTS && ![2, 4, 6].includes(dayNum)) dayValid = false; if (isT && ![2, 4].includes(dayNum)) dayValid = false; if (isS && ![6].includes(dayNum)) dayValid = false;
+      if (CONFIG.ENABLE_DAY_CHECK !== false) {
+        const matchedRule = matchScheduleRule_(className);
+        if (matchedRule && Array.isArray(matchedRule.days) && matchedRule.days.length > 0) {
+          if (!matchedRule.days.includes(dayNum)) dayValid = false;
+        }
+      }
       
       if (!dayValid) { 
-        showCustomConfirm("선택하신 반의 수업 요일이 아닙니다. 입력하신 날짜로 계속 진행할까요?", 
+        showCustomConfirm("선택하신 반의 수업 요일이 아닙니다.<br>입력하신 날짜로 계속 진행할까요?", 
           function() { executeWorkflowLoad(teacher, className, dateVal); },
           function() {
             if (window.loadedState) {
@@ -1471,7 +2060,9 @@
 
     function openTeacherAppForCell(teacher, className, dateStr) {
         const campus = document.getElementById("campusSelect").value;
-        let url = `index.html?campus=${encodeURIComponent(campus)}&teacher=${encodeURIComponent(teacher)}&class=${encodeURIComponent(className)}&date=${encodeURIComponent(dateStr)}`;
+        const token = getAuthToken();
+        const hashPart = token ? `#auth=${encodeURIComponent(token)}` : "";
+        let url = `index.html?campus=${encodeURIComponent(campus)}&teacher=${encodeURIComponent(teacher)}&class=${encodeURIComponent(className)}&date=${encodeURIComponent(dateStr)}${hashPart}`;
         window.open(url, '_blank');
     }
 
@@ -1675,6 +2266,17 @@
     });
 
     window.addEventListener('keydown', function(e) {
+      const commonAuthModal = document.getElementById('commonAuthModal');
+      if (commonAuthModal && commonAuthModal.style.display === 'flex') {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitCommonAuth();
+        } else if (e.key === 'Escape' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's')) {
+          e.preventDefault();
+        }
+        return;
+      }
+
       const modal = document.getElementById('customModalOverlay');
       
       if (e.key === 'Escape') {
@@ -1749,6 +2351,7 @@
     }
 
     function triggerEasterEgg() {
+      if (CONFIG.ENABLE_EASTER_EGG === false) return;
       eggClicks++;
       if (eggClicks === 1) { eggTimer = setTimeout(() => { eggClicks = 0; }, 5000); }
       if (eggClicks === 5) {
